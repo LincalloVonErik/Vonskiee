@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Page</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background-image: url("mommy.png");
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .login-box {
+    width: 320px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 15px;
+    text-align: center;
+  }
+
+  .login-box h2 {
+    margin-bottom: 20px;
+  }
+
+  .login-box input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  .login-box button {
+    width: 100%;
+    padding: 12px;
+    background: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .login-box button:hover {
+    background: #084298;
+  }
+
+  #message {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+</style>
+
+</head>
+<body>
+
+<div class="login-box">
+  <h2>Login</h2>
+
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+
+  <p id="message"></p>
+</div>
+
+<script>
+  function login() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let message = document.getElementById("message");
+
+    // Check empty fields
+    if (email === "" || password === "") {
+      message.style.color = "red";
+      message.innerHTML = "Please enter email and password";
+      return;
+    }
+
+    // ✅ ANY EMAIL IS ALLOWED (not only Gmail)
+    // If filled, login is successful
+    message.style.color = "green";
+    message.innerHTML = "Login successful!";
+
+    // Go to next page
+    setTimeout(function () {
+      window.location.href = "about.html";
+    }, 1000);
+  }
+</script>
+
+</body>
+</html>

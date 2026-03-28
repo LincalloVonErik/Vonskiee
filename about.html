@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Gallery</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #f5f5f5;
+  }
+  h1 {
+    margin-top: 20px;
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 700px;
+    margin: 40px auto;
+  }
+  .gallery img {
+    width: 100%;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: transform 0.2s;
+  }
+  .gallery img:hover {
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<h1>Click on a photo</h1>
+
+<div class="gallery">
+  <img src="dos1.png" onclick="goToPage('pages/page1.html')" alt="Photo 1">
+  <img src="dos2.png" onclick="goToPage('pages/page2.html')" alt="Photo 2">
+  <img src="dos3.png" onclick="goToPage('pages/page3.html')" alt="Photo 3">
+  <img src="dos4.png" onclick="goToPage('pages/page4.html')" alt="Photo 4">
+  <img src="dos5.jpeg" onclick="goToPage('pages/page5.html')" alt="Photo 5">
+  <img src="dos6.jpeg" onclick="goToPage('pages/page6.html')" alt="Photo 6">
+</div>
+
+<script>
+  function goToPage(url) {
+    window.location.href = url;
+  }
+</script>
+
+</body>
+</html>
